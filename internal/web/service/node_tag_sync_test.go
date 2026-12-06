@@ -16,6 +16,7 @@ import (
 func TestSetRemoteTraffic_KeepsInboundOnPrefixMismatch(t *testing.T) {
 	setupConflictDB(t)
 	db := database.GetDB()
+	seedNodeRow(t, db, &model.Node{Id: 1, Name: "snapshot-source"})
 
 	const nodeID = 1
 	id := nodeID

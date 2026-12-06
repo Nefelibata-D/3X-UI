@@ -21,7 +21,7 @@ func LoadCatalog() (*catalog.Catalog, error) {
 	if err != nil {
 		return nil, err
 	}
-	nodes, err := (&service.NodeService{}).GetAll()
+	nodes, err := (&service.NodeService{}).ListOperational()
 	if err != nil {
 		return nil, err
 	}

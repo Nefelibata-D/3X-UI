@@ -84,6 +84,7 @@ func TestNodeRenew_ClearsGlobalTraffic(t *testing.T) {
 // no deadline movement stays on the clamp path even for a renewable client.
 func TestNodeCounterDip_SameExpiry_KeepsTraffic(t *testing.T) {
 	db := initTrafficTestDB(t)
+	seedNodeRow(t, db, &model.Node{Id: 1, Name: "snapshot-source"})
 	createNodeInbound(t, db, 1, "n1-in", 41001)
 	svc := &InboundService{}
 

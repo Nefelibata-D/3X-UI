@@ -53,7 +53,7 @@ func (s *SubClashService) ProjectProxies(subID, host string, withContext bool) (
 	return p.preview, nil
 }
 func (p *projectSubscription) proxies(s *SubClashService, req *SubService, inbound *model.Inbound, client model.Client, host string) []map[string]any {
-	items := s.getProxies(req, inbound, client, host)
+	items := s.budgetedProxies(req, inbound, client, host)
 	endpoints, _ := unmarshalStreamSettings(inbound.StreamSettings)["externalProxy"].([]any)
 	hostOverride := false
 	for _, value := range endpoints {

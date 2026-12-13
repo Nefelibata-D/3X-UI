@@ -339,11 +339,6 @@ func (p *Policy) ApplyConfig(cfg Config) error {
 		p.periodStart, p.periodEnd = cfg.ResetSchedule.Bounds(at, loc)
 		p.dirty = true
 	}
-	if p.cfg.AllocationRequired && p.cfg.BudgetBytes == 0 && (!cfg.AllocationRequired || cfg.BudgetBytes > 0) {
-		p.state = StateNormal
-		p.disabledAt = 0
-		p.dirty = true
-	}
 	p.cfg = cfg
 	p.loc = loc
 	change, aborts := p.settleLocked(at, false)
@@ -455,7 +450,7 @@ func (p *Policy) settleLocked(at time.Time, startup bool) (*StateChange, []func(
 		p.resetLocked(at)
 		return p.changeLocked(old, StateNormal, at), nil
 	}
-	if p.cfg.BudgetBytes == 0 && p.state != StateNormal {
+	if (p.cfg.BudgetBytes == 0 || p.usageTotalLocked() < p.cfg.BudgetBytes) && p.state != StateNormal {
 		old := p.state
 		p.state = StateNormal
 		p.graceStartedAt, p.graceDeadline, p.graceExtra, p.graceBaseline, p.disabledAt = 0, 0, 0, 0, 0

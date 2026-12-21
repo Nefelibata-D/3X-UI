@@ -427,9 +427,9 @@ export default function SubscriptionEditor({
           }}
         />
       </Form.Item>
-      <Form.Item label="下发节点重置日">
+      <Form.Item label="同步重置日期">
         <Switch
-          aria-label="下发节点重置日"
+          aria-label="同步重置日期"
           checked={draft.emitNodeResetDays}
           onChange={(checked) =>
             form.setValue('emitNodeResetDays', checked, { shouldDirty: true })

@@ -8,6 +8,7 @@ const strings = z
   .transform((v) => v ?? []);
 export const subscriptionSchema = z.object({
   uaKeywords: strings,
+  emitNodeResetDays: z.boolean().optional().default(false),
   lastSyncAt: z.number().optional().default(0),
   updatedAt: z.number().optional().default(0),
   templateId: z.number(),
@@ -34,6 +35,7 @@ export const subscriptionSchema = z.object({
 export type Subscription = z.infer<typeof subscriptionSchema>;
 export const emptySubscription: Subscription = {
   uaKeywords: [...defaultUAKeywords],
+  emitNodeResetDays: false,
   updatedAt: 0,
   lastSyncAt: 0,
   templateId: 0,

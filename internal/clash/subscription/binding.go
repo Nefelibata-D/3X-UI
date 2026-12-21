@@ -17,7 +17,8 @@ type SubscriptionBinding struct {
 	Owner      string   `json:"-" gorm:"index"`
 	Name       string   `json:"name,omitempty"`
 	Token      *string  `json:"token,omitempty" gorm:"uniqueIndex"`
-	UAKeywords []string `json:"uaKeywords" gorm:"serializer:json"`
+	UAKeywords        []string `json:"uaKeywords" gorm:"serializer:json"`
+	EmitNodeResetDays bool     `json:"emitNodeResetDays" gorm:"column:emit_node_reset_days;not null;default:false"`
 
 	LastSyncAt        int64                    `json:"lastSyncAt" gorm:"->;default:0"`
 	Dialers           map[string]string        `json:"dialers" gorm:"serializer:json"`

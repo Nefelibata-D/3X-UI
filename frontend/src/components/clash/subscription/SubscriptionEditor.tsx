@@ -6,6 +6,7 @@ import {
   Checkbox,
   Select,
   Space,
+  Switch,
   Tag,
   Typography,
   Form,
@@ -369,7 +370,12 @@ export default function SubscriptionEditor({
             setYamlError('');
             setShowTemplate(true);
             setShowCustom(true);
-            form.reset({ ...emptySubscription, uaKeywords: draft.uaKeywords, templateId });
+            form.reset({
+              ...emptySubscription,
+              uaKeywords: draft.uaKeywords,
+              emitNodeResetDays: draft.emitNodeResetDays,
+              templateId,
+            });
           }}
         />
       </Form.Item>
@@ -419,6 +425,15 @@ export default function SubscriptionEditor({
             }
             form.setValue('uaKeywords', [...unique.values()], { shouldDirty: true });
           }}
+        />
+      </Form.Item>
+      <Form.Item label="下发节点重置日">
+        <Switch
+          aria-label="下发节点重置日"
+          checked={draft.emitNodeResetDays}
+          onChange={(checked) =>
+            form.setValue('emitNodeResetDays', checked, { shouldDirty: true })
+          }
         />
       </Form.Item>
     </Form>

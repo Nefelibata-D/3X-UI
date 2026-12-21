@@ -103,7 +103,15 @@ func (p *projectSubscription) render(subID string, proxies []map[string]any, leg
 		return "", true, err
 	}
 	body, err := marshalClashYAML(config)
-	return string(body), true, err
+	if err != nil {
+		return "", true, err
+	}
+	if p.download {
+		if prefix := subscription.NodeResetDaysComment(p.binding, config, nodeKeys); prefix != "" {
+			return prefix + string(body), true, nil
+		}
+	}
+	return string(body), true, nil
 }
 
 // Use the official subscription URL builder so custom reverse-proxy prefixes are preserved.
